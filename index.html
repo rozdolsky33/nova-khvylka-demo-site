@@ -31,7 +31,7 @@
 <p class="muted" style="font-size:18px"><span data-l="uk">Суботня школа українознавства для дітей 1–11 класів. Реєстрація, оплата, розклад і домашні завдання — тепер в одному місці.</span><span data-l="en">A Saturday heritage school for grades 1–11. Registration, tuition, schedule and homework — now all in one place.</span></p>
 <div class="row"><a class="btn" href="register.html"><span data-l="uk">Зареєструвати дитину</span><span data-l="en">Register a child</span></a><a class="btn gold" href="portal.html"><span data-l="uk">Сплатити за навчання</span><span data-l="en">Pay tuition</span></a></div>
 </div>
-<div class="ph" style="height:380px"><span data-l="uk">[Фото: учні на святі Першого дзвоника]</span><span data-l="en">[Photo: students at the first-day ceremony]</span></div>
+<img class="pic" style="height:380px" src="assets/img/hero.svg" alt="Учні на святі Першого дзвоника / Students at the first-day ceremony">
 </div></section>
 
 <section id="about"><div class="wrap"><div class="card grid g4" style="padding:28px">
@@ -63,9 +63,9 @@
 </div>
 <div class="card" style="display:flex; flex-direction:column; gap:10px">
 <h2><span data-l="uk">Найближчі події</span><span data-l="en">Upcoming events</span></h2>
-<div class="row" style="border-bottom:1px solid var(--line2); padding-bottom:8px"><span><span data-l="uk">Святий Миколай</span><span data-l="en">St. Nicholas Day</span></span><span class="spacer"></span><span class="muted">[дата]</span></div>
-<div class="row" style="border-bottom:1px solid var(--line2); padding-bottom:8px"><span><span data-l="uk">Різдвяний концерт</span><span data-l="en">Christmas concert</span></span><span class="spacer"></span><span class="muted">[дата]</span></div>
-<div class="row"><span><span data-l="uk">Шевченківські дні</span><span data-l="en">Shevchenko Days</span></span><span class="spacer"></span><span class="muted">[дата]</span></div>
+<div class="row" style="border-bottom:1px solid var(--line2); padding-bottom:8px"><span><span data-l="uk">Святий Миколай</span><span data-l="en">St. Nicholas Day</span></span><span class="spacer"></span><span class="muted"><span data-l="uk">6 грудня</span><span data-l="en">Dec 6</span></span></div>
+<div class="row" style="border-bottom:1px solid var(--line2); padding-bottom:8px"><span><span data-l="uk">Різдвяний концерт</span><span data-l="en">Christmas concert</span></span><span class="spacer"></span><span class="muted"><span data-l="uk">19 грудня</span><span data-l="en">Dec 19</span></span></div>
+<div class="row"><span><span data-l="uk">Шевченківські дні</span><span data-l="en">Shevchenko Days</span></span><span class="spacer"></span><span class="muted"><span data-l="uk">6 березня</span><span data-l="en">Mar 6</span></span></div>
 </div>
 </div></section>
 
@@ -75,7 +75,7 @@
 </div></div></section>
 
 <footer class="foot" id="contact"><div class="wrap row" style="justify-content:space-between; align-items:flex-start; gap:30px">
-<div><div class="display" style="color:#fff; font-weight:700">Нова Хвилька</div><div>[Адреса школи], Brooklyn, NY</div></div>
+<div><div class="display" style="color:#fff; font-weight:700">Нова Хвилька</div><div>125 Main Street, Brooklyn, NY 11201 · info@novakhvylka.example</div></div>
 <div><span data-l="uk">Демо-макет. Усі дані вигадані.</span><span data-l="en">Demo mockup. All data is made up.</span></div>
 </div></footer>
 
@@ -85,7 +85,7 @@
 function renderNews() {
   var el = document.getElementById('news-preview');
   el.innerHTML = NEWS.slice(0, 3).map(function (n) {
-    return '<article style="display:flex; flex-direction:column; gap:10px"><div class="ph" style="height:180px; background:' + n.tint + '">' + App.t(n.photo) + '</div><span class="small" style="font-weight:600; color:var(--gold-ink); text-transform:uppercase">' + App.t(n.tag) + '</span><h3>' + App.t(n.title) + '</h3><p class="muted small">' + App.t(n.text) + '</p></article>';
+    return '<article style="display:flex; flex-direction:column; gap:10px"><img class="pic" style="height:180px" src="' + n.img + '" alt="' + App.t(n.photo) + '" loading="lazy"><span class="small" style="font-weight:600; color:var(--gold-ink); text-transform:uppercase">' + App.t(n.tag) + '</span><h3>' + App.t(n.title) + '</h3><p class="muted small">' + App.t(n.text) + '</p></article>';
   }).join('');
 }
 App.onLang(renderNews); renderNews();

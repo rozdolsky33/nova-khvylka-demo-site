@@ -69,6 +69,7 @@ html[data-lang="uk"] [data-l="en"], html[data-lang="en"] [data-l="uk"] { display
 .partial { background: var(--gold-soft); color: #8A5A00; }
 .unpaid { background: var(--line2); color: #374151; }
 .overdue { background: var(--red-soft); color: var(--red); }
+.pic { display: block; width: 100%; object-fit: cover; border-radius: var(--radius); background: var(--blue-soft); }
 .ph { background: #DCE3F2; color: var(--blue); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 600; font-size: 14px; padding: 16px; }
 .muted { color: var(--muted); }
 .small { font-size: 13px; }

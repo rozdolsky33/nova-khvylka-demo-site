@@ -43,12 +43,12 @@
 var L = App.L;
 function render() {
   document.getElementById('list').innerHTML = NEWS.map(function (n) {
-    return '<div class="row" style="border-bottom:1px solid var(--line2); padding:8px 0"><div style="flex:1; min-width:0"><div style="font-weight:600">' + App.t(n.title) + '</div><div class="small muted">' + n.date + ' · ' + App.t(n.tag) + '</div></div><button class="btn plain sm" type="button" data-toast-uk="Відкриється редагування (демо)" data-toast-en="Editing opens (demo)">' + L('Змінити', 'Edit') + '</button></div>';
+    return '<div class="row" style="border-bottom:1px solid var(--line2); padding:8px 0"><img src="../' + n.img + '" alt="" style="width:64px; height:44px; object-fit:cover; border-radius:8px; flex:none"><div style="flex:1; min-width:0"><div style="font-weight:600">' + App.t(n.title) + '</div><div class="small muted">' + n.date + ' · ' + App.t(n.tag) + '</div></div><button class="btn plain sm" type="button" data-toast-uk="Відкриється редагування (демо)" data-toast-en="Editing opens (demo)">' + L('Змінити', 'Edit') + '</button></div>';
   }).join('');
 }
 document.getElementById('pub').addEventListener('click', function () {
   var tag = NEWS[+document.getElementById('tag').value].tag;
-  NEWS.unshift({ tag: tag, title: { uk: document.getElementById('tuk').value, en: document.getElementById('ten').value }, text: { uk: document.getElementById('body').value, en: document.getElementById('body').value }, photo: { uk: '[Нове фото]', en: '[New photo]' }, tint: '#DCE3F2', date: new Date().toISOString().slice(0, 10) });
+  NEWS.unshift({ tag: tag, title: { uk: document.getElementById('tuk').value, en: document.getElementById('ten').value }, text: { uk: document.getElementById('body').value, en: document.getElementById('body').value }, img: 'assets/img/new-post.svg', photo: { uk: 'Нове фото', en: 'New photo' }, tint: '#DCE3F2', date: new Date().toISOString().slice(0, 10) });
   render(); App.toast({ uk: 'Опубліковано! (у демо — лише до оновлення сторінки)', en: 'Published! (in the demo, only until you reload)' });
 });
 App.onLang(render); render();

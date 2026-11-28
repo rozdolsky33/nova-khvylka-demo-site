@@ -31,7 +31,7 @@ function render() {
     return '<option value="' + t + '"' + (t === cur ? ' selected' : '') + '>' + App.t(n.tag) + '</option>';
   }).join('');
   document.getElementById('list').innerHTML = NEWS.filter(function (n) { return !cur || n.tag.en === cur; }).map(function (n) {
-    return '<article class="card" style="display:flex; flex-direction:column; gap:10px; padding:16px"><div class="ph" style="height:170px; background:' + n.tint + '">' + App.t(n.photo) + '</div>' +
+    return '<article class="card" style="display:flex; flex-direction:column; gap:10px; padding:16px"><img class="pic" style="height:170px" src="' + n.img + '" alt="' + App.t(n.photo) + '" loading="lazy">' +
       '<span class="small muted">' + fmtDate(n.date) + ' · ' + App.t(n.tag) + '</span><h3>' + App.t(n.title) + '</h3><p class="muted small">' + App.t(n.text) + '</p>' +
       '<a href="#" data-toast-uk="Повна новина відкриється тут (демо)" data-toast-en="The full article opens here (demo)">' + App.t({ uk: 'Читати далі →', en: 'Read more →' }) + '</a></article>';
   }).join('');

@@ -74,7 +74,7 @@
   }
   var sf = document.getElementById('site-foot');
   if (sf) {
-    sf.outerHTML = '<footer class="foot"><div class="wrap row" style="justify-content:space-between; gap:30px"><div><div class="display" style="color:#fff; font-weight:700">Нова Хвилька</div><div>[Адреса школи], Brooklyn, NY</div></div><div>' + L('Демо-макет. Усі дані вигадані.', 'Demo mockup. All data is made up.') + '</div></div></footer>';
+    sf.outerHTML = '<footer class="foot"><div class="wrap row" style="justify-content:space-between; gap:30px"><div><div class="display" style="color:#fff; font-weight:700">Нова Хвилька</div><div>125 Main Street, Brooklyn, NY 11201 · info@novakhvylka.example</div></div><div>' + L('Демо-макет. Усі дані вигадані.', 'Demo mockup. All data is made up.') + '</div></div></footer>';
   }
 
   // Admin sidebar for admin pages
