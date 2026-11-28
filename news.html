@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="uk" data-lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новини — Нова Хвилька (demo)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="news" data-root="">
+<div id="site-head"></div>
+<main class="section"><div class="wrap" style="display:flex; flex-direction:column; gap:24px">
+<div class="row"><h1 style="font-size:36px"><span data-l="uk">Новини школи</span><span data-l="en">School news</span></h1><span class="spacer"></span>
+<label class="f" style="flex-direction:row; align-items:center"><span data-l="uk">Тема</span><span data-l="en">Topic</span>
+<select id="topic" style="width:auto"><option value=""></option></select></label></div>
+<div class="grid g3" id="list"></div>
+<p class="muted small"><span data-l="uk">Новини додають редактори школи в адмінці — без програміста.</span><span data-l="en">School editors add news in the admin area — no developer needed.</span> <a href="admin/content.html"><span data-l="uk">Подивитися редактор →</span><span data-l="en">See the editor →</span></a></p>
+</div></main>
+<div id="site-foot"></div>
+<script src="assets/app.js"></script>
+<script src="assets/data.js"></script>
+<script>
+var sel = document.getElementById('topic');
+function fmtDate(d) { return new Date(d + 'T12:00:00').toLocaleDateString(App.lang() === 'uk' ? 'uk-UA' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' }); }
+function render() {
+  var cur = sel.value;
+  var tags = [];
+  NEWS.forEach(function (n) { if (tags.indexOf(n.tag.en) < 0) tags.push(n.tag.en); });
+  sel.innerHTML = '<option value="">' + App.t({ uk: 'Усі', en: 'All' }) + '</option>' + tags.map(function (t) {
+    var n = NEWS.find(function (x) { return x.tag.en === t; });
+    return '<option value="' + t + '"' + (t === cur ? ' selected' : '') + '>' + App.t(n.tag) + '</option>';
+  }).join('');
+  document.getElementById('list').innerHTML = NEWS.filter(function (n) { return !cur || n.tag.en === cur; }).map(function (n) {
+    return '<article class="card" style="display:flex; flex-direction:column; gap:10px; padding:16px"><div class="ph" style="height:170px; background:' + n.tint + '">' + App.t(n.photo) + '</div>' +
+      '<span class="small muted">' + fmtDate(n.date) + ' · ' + App.t(n.tag) + '</span><h3>' + App.t(n.title) + '</h3><p class="muted small">' + App.t(n.text) + '</p>' +
+      '<a href="#" data-toast-uk="Повна новина відкриється тут (демо)" data-toast-en="The full article opens here (demo)">' + App.t({ uk: 'Читати далі →', en: 'Read more →' }) + '</a></article>';
+  }).join('');
+}
+sel.addEventListener('change', render);
+App.onLang(render); render();
+</script>
+</body>
+</html>

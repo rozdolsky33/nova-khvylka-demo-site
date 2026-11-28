@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="uk" data-lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Адмінка — Користувачі й ролі (demo)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="roles" data-root="../">
+<div class="admin">
+<nav class="side" id="admin-side" aria-label="Admin"></nav>
+<main class="main">
+<div class="row">
+<div style="flex:1 1 300px"><h1 style="font-size:28px"><span data-l="uk">Користувачі й ролі</span><span data-l="en">Users & roles</span></h1><p class="muted small"><span data-l="uk">Кожен бачить лише те, що дозволяє його роль (RBAC) · демо-дані</span><span data-l="en">Each person sees only what their role allows (RBAC) · demo data</span></p></div>
+<button class="btn" type="button" data-toast-uk="Запрошення надіслано на email (демо)" data-toast-en="Invitation emailed (demo)">+ <span data-l="uk">Запросити користувача</span><span data-l="en">Invite user</span></button>
+</div>
+<section class="card" style="padding:0">
+<div style="padding:16px 18px 6px"><h3><span data-l="uk">Матриця дозволів</span><span data-l="en">Permission matrix</span></h3><p class="small muted" style="margin-top:4px"><span data-l="uk">✓ повний доступ · «своє» — лише своя родина чи клас · — немає доступу</span><span data-l="en">✓ full access · “own” = only their family or class · — no access</span></p></div>
+<div class="tbl-wrap"><table class="tbl" id="matrix"></table></div>
+</section>
+<div class="row" style="align-items:flex-start; gap:20px">
+<section class="card" style="flex:2 1 460px"><h3><span data-l="uk">Облікові записи працівників</span><span data-l="en">Staff accounts</span></h3><div id="users" style="margin-top:8px"></div></section>
+<section class="card" style="flex:1 1 300px"><h3><span data-l="uk">Журнал змін</span><span data-l="en">Audit log</span></h3><div id="log" style="margin-top:8px"></div></section>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+<script src="../assets/data.js"></script>
+<script>
+var L = App.L;
+var USERS = [
+  ['Директор', 'Director', 'director@newwaveschool.org', 'Director', true],
+  ['Реєстратор', 'Registrar', 'office@newwaveschool.org', 'Registrar', true],
+  ['Скарбник', 'Treasurer', 'treasurer@newwaveschool.org', 'Treasurer', true],
+  ['Вчителька 1 класу', 'Grade 1 teacher', 'teacher1@newwaveschool.org', 'Teacher', false],
+  ['Волонтер-редактор', 'Volunteer editor', 'news@newwaveschool.org', 'Editor', true]
+];
+var LOG = [
+  [{ uk: 'Позначено чек $1 000 — родина Ткаченко', en: 'Recorded $1,000 check — Tkachenko family' }, { uk: 'Скарбник · 14 вер.', en: 'Treasurer · Sep 14' }],
+  [{ uk: 'Софію Мельник зараховано до 1 класу', en: 'Sofia Melnyk placed in grade 1' }, { uk: 'Реєстратор · 6 вер.', en: 'Registrar · Sep 6' }],
+  [{ uk: 'Опубліковано «Перший дзвоник» (24 фото)', en: 'Published “First bell” (24 photos)' }, { uk: 'Редактор · 6 вер.', en: 'Editor · Sep 6' }],
+  [{ uk: 'Відкрито реєстрацію на 2027–2028', en: 'Opened 2027–2028 registration' }, { uk: 'Директор · 25 серп.', en: 'Director · Aug 25' }]
+];
+function render() {
+  var head = '<thead><tr><th>' + L('Дозвіл', 'Permission') + '</th>' + ROLES.map(function (r) { return '<th class="c">' + App.t(ROLE_NAMES[r]) + '</th>'; }).join('') + '</tr></thead>';
+  var body = PERMS.map(function (p) {
+    return '<tr><td>' + App.t(p[0]) + '</td>' + p.slice(1).map(function (v) {
+      return '<td class="c" style="font-weight:700; color:' + (v === 'Y' ? 'var(--green)' : v === 'O' ? 'var(--blue)' : '#9A9483') + '">' + (v === 'Y' ? '✓' : v === 'O' ? L('своє', 'own') : '—') + '</td>';
+    }).join('') + '</tr>';
+  }).join('');
+  document.getElementById('matrix').innerHTML = head + '<tbody>' + body + '</tbody>';
+  document.getElementById('users').innerHTML = USERS.map(function (u) {
+    var opts = ROLES.filter(function (r) { return r !== 'Parent'; }).map(function (r) { return '<option' + (r === u[3] ? ' selected' : '') + '>' + App.t(ROLE_NAMES[r]) + '</option>'; }).join('');
+    return '<div class="row" style="border-bottom:1px solid var(--line2); padding:10px 0"><div style="flex:1 1 200px"><b>[' + L(u[0], u[1]) + ']</b><div class="small muted">' + u[2] + '</div></div><select style="width:auto; min-height:38px" onchange="App.toast({uk:\'Роль змінено, запис у журналі (демо)\', en:\'Role changed and logged (demo)\'})">' + opts + '</select><span class="pill ' + (u[4] ? 'paid' : 'overdue') + '">' + (u[4] ? L('2FA увімкнено', '2FA on') : L('2FA вимкнено', '2FA off')) + '</span></div>';
+  }).join('');
+  document.getElementById('log').innerHTML = LOG.map(function (l) { return '<div style="border-bottom:1px solid var(--line2); padding:8px 0"><div class="small">' + App.t(l[0]) + '</div><div class="small muted">' + App.t(l[1]) + '</div></div>'; }).join('');
+}
+App.onLang(render); render();
+</script>
+</body>
+</html>

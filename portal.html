@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="uk" data-lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабінет батьків — Нова Хвилька (demo)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="portal" data-root="">
+<div id="site-head"></div>
+<main class="section"><div class="wrap" style="display:flex; flex-direction:column; gap:22px">
+<div class="row">
+<div style="flex:1 1 300px"><h1 style="font-size:32px"><span data-l="uk">Вітаємо, Олено!</span><span data-l="en">Welcome, Olena!</span></h1><p class="muted"><span data-l="uk">Родина Мельник · 2026–2027 навчальний рік</span><span data-l="en">Melnyk family · 2026–2027 school year</span></p></div>
+<a class="btn plain" href="register.html"><span data-l="uk">Зареєструватися на 2027–2028</span><span data-l="en">Register for 2027–2028</span></a>
+</div>
+
+<div class="grid g3">
+<div class="card" style="grid-column: span 2; display:flex; flex-direction:column; gap:14px" id="balance"></div>
+<div class="card" style="display:flex; flex-direction:column; gap:10px">
+<h3><span data-l="uk">Цієї суботи</span><span data-l="en">This Saturday</span></h3>
+<div class="row small"><span><span data-l="uk">Початок занять</span><span data-l="en">Classes start</span></span><span class="spacer"></span><b>9:00</b></div>
+<div class="row small"><span><span data-l="uk">Кабінет</span><span data-l="en">Room</span></span><span class="spacer"></span><b>104</b></div>
+<div class="row small"><span><span data-l="uk">Вчителька</span><span data-l="en">Teacher</span></span><span class="spacer"></span><b>п. Наталія</b></div>
+<div class="notice small"><span data-l="uk">Нагадування: принести костюм на Різдвяний концерт.</span><span data-l="en">Reminder: bring a costume for the Christmas concert.</span></div>
+</div>
+</div>
+
+<div class="grid g2">
+<div class="card" style="display:flex; flex-direction:column; gap:12px">
+<h3><span data-l="uk">Софія · 1 клас</span><span data-l="en">Sofia · Grade 1</span></h3>
+<div class="small muted"><span data-l="uk">Домашнє завдання на суботу</span><span data-l="en">Homework for Saturday</span></div>
+<ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px">
+<li><span data-l="uk">Буквар: с. 24–25, прочитати вголос</span><span data-l="en">Primer: pp. 24–25, read aloud</span></li>
+<li><span data-l="uk">Прописи: літера «Ї»</span><span data-l="en">Handwriting: the letter «Ї»</span></li>
+<li><span data-l="uk">Вивчити вірш «Зима»</span><span data-l="en">Learn the poem “Winter”</span></li>
+</ul>
+<div class="row small"><span><span data-l="uk">Відвідуваність</span><span data-l="en">Attendance</span></span><span class="spacer"></span><b>11 / 12</b></div>
+</div>
+<div class="card" style="display:flex; flex-direction:column; gap:12px">
+<h3><span data-l="uk">Історія платежів</span><span data-l="en">Payment history</span></h3>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th><span data-l="uk">Дата</span><span data-l="en">Date</span></th><th><span data-l="uk">За що</span><span data-l="en">For</span></th><th><span data-l="uk">Сума</span><span data-l="en">Amount</span></th><th></th></tr></thead><tbody id="hist"></tbody></table></div>
+</div>
+</div>
+<p class="small muted"><span data-l="uk">Батьки бачать лише свою родину. Номери карток зберігає Stripe, не школа.</span><span data-l="en">Parents see only their own family. Card numbers are kept by Stripe, not the school.</span></p>
+</div></main>
+<div id="site-foot"></div>
+<script src="assets/app.js"></script>
+<script>
+var L = App.L, total = 1000, paid = 500;
+var hist = [
+  { d: { uk: '7 вер. 2026', en: 'Sep 7, 2026' }, f: { uk: 'Внесок 1 з 2 · ACH', en: 'Installment 1 of 2 · ACH' }, a: 500 }
+];
+function render() {
+  var bal = total - paid, pct = Math.round(paid / total * 100);
+  var status = bal === 0 ? '<span class="pill paid">' + L('Сплачено', 'Paid') + '</span>' : '<span class="pill partial">' + L('Частково сплачено', 'Partly paid') + '</span>';
+  document.getElementById('balance').innerHTML = '<div class="row"><h3>' + L('Оплата за навчання', 'Tuition') + '</h3><span class="spacer"></span>' + status + '</div>' +
+    '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="row"><span>' + L('Сплачено: ', 'Paid: ') + '<b>' + App.money(paid) + '</b></span><span class="spacer"></span><span>' + L('Залишок: ', 'Balance: ') + '<b>' + App.money(bal) + '</b></span></div>' +
+    (bal > 0 ? '<div class="row"><span class="muted small">' + L('Наступний внесок до 15 січня 2027', 'Next installment due Jan 15, 2027') + '</span><span class="spacer"></span><button class="btn gold" type="button" id="pay">' + L('Сплатити ', 'Pay ') + App.money(bal) + '</button></div>' : '<p class="muted small">' + L('Дякуємо! За цей рік усе сплачено.', 'Thank you! This year is fully paid.') + '</p>');
+  document.getElementById('hist').innerHTML = hist.map(function (h) {
+    return '<tr><td>' + App.t(h.d) + '</td><td>' + App.t(h.f) + '</td><td>' + App.money(h.a) + '</td><td><a href="#" data-toast-uk="Квитанція PDF (демо)" data-toast-en="Receipt PDF (demo)">' + L('Квитанція', 'Receipt') + '</a></td></tr>';
+  }).join('');
+  var p = document.getElementById('pay');
+  if (p) p.addEventListener('click', function () {
+    hist.unshift({ d: { uk: 'сьогодні', en: 'today' }, f: { uk: 'Внесок 2 з 2 · картка', en: 'Installment 2 of 2 · card' }, a: total - paid });
+    paid = total; render();
+    App.toast({ uk: 'Оплату прийнято (демо)', en: 'Payment accepted (demo)' });
+  });
+}
+App.onLang(render); render();
+</script>
+</body>
+</html>

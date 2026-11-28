@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="uk" data-lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Адмінка — Новини та фото (demo)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="content" data-root="../">
+<div class="admin">
+<nav class="side" id="admin-side" aria-label="Admin"></nav>
+<main class="main">
+<div class="row">
+<div style="flex:1 1 300px"><h1 style="font-size:28px"><span data-l="uk">Новини та фото</span><span data-l="en">News & photos</span></h1><p class="muted small"><span data-l="uk">Волонтери публікують новини так само просто, як у WordPress</span><span data-l="en">Volunteers publish news as easily as in WordPress</span></p></div>
+<span class="tag" style="background:var(--blue-soft); color:var(--blue)"><span data-l="uk">Ви увійшли як редактор</span><span data-l="en">Signed in as Editor</span></span>
+</div>
+<div class="row" style="align-items:flex-start; gap:20px">
+<section class="card" style="flex:2 1 460px; display:flex; flex-direction:column; gap:14px">
+<h3><span data-l="uk">Нова публікація</span><span data-l="en">New post</span></h3>
+<div class="grid g2">
+<label class="f"><span><span data-l="uk">Заголовок (українською)</span><span data-l="en">Title (Ukrainian)</span></span><input id="tuk" value="Святий Миколай завітав до школи"></label>
+<label class="f"><span><span data-l="uk">Заголовок (англійською)</span><span data-l="en">Title (English)</span></span><input id="ten" value="St. Nicholas visited the school"></label>
+</div>
+<label class="f"><span><span data-l="uk">Текст</span><span data-l="en">Text</span></span><textarea id="body">Учні 1–4 класів підготували виставу, а Святий Миколай приніс подарунки всім дітям.</textarea></label>
+<div class="grid g2">
+<label class="f"><span><span data-l="uk">Тема</span><span data-l="en">Topic</span></span><select id="tag"><option value="0">Подія / Event</option><option value="1">Шкільне життя / School life</option><option value="3">Громада / Community</option></select></label>
+<label class="f"><span><span data-l="uk">Фото</span><span data-l="en">Photos</span></span><button class="btn plain" type="button" data-toast-uk="Фото завантажено і стиснено для телефонів (демо)" data-toast-en="Photos uploaded and resized for phones (demo)">⬆ <span data-l="uk">Завантажити фото</span><span data-l="en">Upload photos</span></button></label>
+</div>
+<label class="check"><input type="checkbox" checked><span><span data-l="uk">Показати на головній сторінці</span><span data-l="en">Show on the homepage</span></span></label>
+<div class="row"><button class="btn" type="button" id="pub"><span data-l="uk">Опублікувати</span><span data-l="en">Publish</span></button><button class="btn plain" type="button" data-toast-uk="Чернетку збережено (демо)" data-toast-en="Draft saved (demo)"><span data-l="uk">Зберегти чернетку</span><span data-l="en">Save draft</span></button></div>
+</section>
+<section class="card" style="flex:1 1 300px; display:flex; flex-direction:column; gap:8px">
+<h3><span data-l="uk">Опубліковані</span><span data-l="en">Published</span></h3>
+<div id="list"></div>
+</section>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+<script src="../assets/data.js"></script>
+<script>
+var L = App.L;
+function render() {
+  document.getElementById('list').innerHTML = NEWS.map(function (n) {
+    return '<div class="row" style="border-bottom:1px solid var(--line2); padding:8px 0"><div style="flex:1; min-width:0"><div style="font-weight:600">' + App.t(n.title) + '</div><div class="small muted">' + n.date + ' · ' + App.t(n.tag) + '</div></div><button class="btn plain sm" type="button" data-toast-uk="Відкриється редагування (демо)" data-toast-en="Editing opens (demo)">' + L('Змінити', 'Edit') + '</button></div>';
+  }).join('');
+}
+document.getElementById('pub').addEventListener('click', function () {
+  var tag = NEWS[+document.getElementById('tag').value].tag;
+  NEWS.unshift({ tag: tag, title: { uk: document.getElementById('tuk').value, en: document.getElementById('ten').value }, text: { uk: document.getElementById('body').value, en: document.getElementById('body').value }, photo: { uk: '[Нове фото]', en: '[New photo]' }, tint: '#DCE3F2', date: new Date().toISOString().slice(0, 10) });
+  render(); App.toast({ uk: 'Опубліковано! (у демо — лише до оновлення сторінки)', en: 'Published! (in the demo, only until you reload)' });
+});
+App.onLang(render); render();
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="uk" data-lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Реєстрація 2027–2028 — Нова Хвилька (demo)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="register" data-root="">
+<div id="site-head"></div>
+<main class="section"><div class="wrap" style="display:flex; flex-direction:column; gap:24px">
+<div style="display:flex; flex-direction:column; gap:6px">
+<h1 style="font-size:34px"><span data-l="uk">Реєстрація на 2027–2028 навчальний рік</span><span data-l="en">Registration for the 2027–2028 school year</span></h1>
+<p class="muted"><span data-l="uk">Одна анкета для всієї родини. Для демонстрації дані родини Коваль уже підставлено, як для родини, що повертається.</span><span data-l="en">One form for the whole family. For the demo, the Koval family’s details are prefilled, as for a returning family.</span></p>
+</div>
+<ol class="steps" id="steps"></ol>
+
+<div class="row" style="align-items:flex-start; gap:24px">
+<section class="card" style="flex:999 1 560px; min-width:0; display:flex; flex-direction:column; gap:20px; padding:28px" id="form">
+
+<div data-step="1" style="display:flex; flex-direction:column; gap:18px">
+<h2><span data-l="uk">Батьки та контакти</span><span data-l="en">Parents and contacts</span></h2>
+<div class="grid g2">
+<label class="f"><span><span data-l="uk">Мати / опікун</span><span data-l="en">Mother / guardian</span></span><input value="Олена Коваль"></label>
+<label class="f"><span><span data-l="uk">Батько / опікун</span><span data-l="en">Father / guardian</span></span><input value="Андрій Коваль"></label>
+<label class="f">Email<input type="email" value="koval@example.com"></label>
+<label class="f"><span><span data-l="uk">Телефон</span><span data-l="en">Phone</span></span><input type="tel" value="(718) 555-0100"></label>
+<label class="f"><span><span data-l="uk">Адреса</span><span data-l="en">Address</span></span><input value="123 Demo St, Apt 4"></label>
+<label class="f"><span><span data-l="uk">Місто, штат, ZIP</span><span data-l="en">City, state, ZIP</span></span><input value="Brooklyn, NY 11222"></label>
+<label class="f"><span><span data-l="uk">Контакт для екстрених випадків</span><span data-l="en">Emergency contact</span></span><input value="Ірина Петренко, (718) 555-0199"></label>
+<label class="f"><span><span data-l="uk">Мова спілкування</span><span data-l="en">Preferred language</span></span><select><option>Українська</option><option>English</option></select></label>
+</div>
+</div>
+
+<div data-step="2" style="display:none; flex-direction:column; gap:18px">
+<h2><span data-l="uk">Діти</span><span data-l="en">Children</span></h2>
+<div id="kids" style="display:flex; flex-direction:column; gap:14px"></div>
+<button class="btn plain" type="button" id="addKid" style="align-self:flex-start; border-style:dashed; color:var(--blue)">+ <span data-l="uk">Додати ще дитину</span><span data-l="en">Add another child</span></button>
+</div>
+
+<div data-step="3" style="display:none; flex-direction:column; gap:14px">
+<h2><span data-l="uk">Згоди та правила школи</span><span data-l="en">Consents and school rules</span></h2>
+<label class="check"><input type="checkbox" class="req"><span><span data-l="uk">Я ознайомився(-лася) з правилами школи та погоджуюсь з ними.</span><span data-l="en">I have read and agree to the school rules.</span> *</span></label>
+<label class="check"><input type="checkbox" class="req"><span><span data-l="uk">Згода на звільнення від відповідальності (вейвер) — замість окремої форми.</span><span data-l="en">Liability waiver — replaces the separate form.</span> *</span></label>
+<label class="check"><input type="checkbox"><span><span data-l="uk">Дозволяю публікувати фото дитини на сайті та в соцмережах школи.</span><span data-l="en">I allow my child’s photos on the school website and social media.</span></span></label>
+<label class="check"><input type="checkbox"><span><span data-l="uk">Готовий(-а) допомагати як волонтер.</span><span data-l="en">I can help as a volunteer.</span></span></label>
+<label class="f"><span><span data-l="uk">Підпис (ім’я та прізвище)</span><span data-l="en">Signature (full name)</span></span><input value="Олена Коваль"></label>
+<p class="small muted">* <span data-l="uk">обов’язково</span><span data-l="en">required</span></p>
+</div>
+
+<div data-step="4" style="display:none; flex-direction:column; gap:12px">
+<h2><span data-l="uk">Оплата</span><span data-l="en">Payment</span></h2>
+<div id="plans" style="display:flex; flex-direction:column; gap:10px"></div>
+<p class="small muted"><span data-l="uk">Картка, Apple Pay, Google Pay або банківський переказ (ACH) через Stripe. Квитанція приходить на email.</span><span data-l="en">Card, Apple Pay, Google Pay or bank transfer (ACH) via Stripe. A receipt is emailed.</span></p>
+</div>
+
+<div data-step="5" style="display:none; flex-direction:column; gap:14px; align-items:flex-start">
+<span class="pill paid" style="font-size:14px; padding:6px 14px">✓ <span data-l="uk">Реєстрацію надіслано</span><span data-l="en">Registration submitted</span></span>
+<h2><span data-l="uk">Дякуємо! Ви зареєстровані на 2027–2028.</span><span data-l="en">Thank you! You’re registered for 2027–2028.</span></h2>
+<p class="muted"><span data-l="uk">Реєстратор підтвердить класи, а квитанція вже на вашій пошті (у демо нічого не надсилається).</span><span data-l="en">The registrar will confirm classes, and your receipt is in your inbox (nothing is sent in the demo).</span></p>
+<div class="row"><a class="btn" href="portal.html"><span data-l="uk">Перейти в кабінет батьків</span><span data-l="en">Go to the parent portal</span></a><a class="btn plain" href="admin/registrations.html"><span data-l="uk">Як це бачить реєстратор</span><span data-l="en">What the registrar sees</span></a></div>
+</div>
+
+<div class="row" id="navbtns" style="justify-content:space-between; border-top:1px solid var(--line2); padding-top:18px">
+<button class="btn plain" type="button" id="back">← <span data-l="uk">Назад</span><span data-l="en">Back</span></button>
+<button class="btn" type="button" id="next"></button>
+</div>
+</section>
+
+<aside class="card" style="flex:1 1 280px; display:flex; flex-direction:column; gap:12px" id="summary"></aside>
+</div>
+</div></main>
+<div id="site-foot"></div>
+<script src="assets/app.js"></script>
+<script>
+var REG_FEE = 50, TUITION = 950, SIBLING = 0.10; // demo prices only
+var step = 1, plan = 'full';
+var kids = [
+  { name: 'Марія Коваль', grade: 5, ret: true },
+  { name: 'Іван Коваль', grade: 8, ret: true }
+];
+var L = App.L;
+function totals() {
+  var t = 0;
+  kids.forEach(function (k, i) { t += TUITION * (i > 0 ? 1 - SIBLING : 1); });
+  return { reg: REG_FEE * kids.length, tuition: Math.round(t), disc: Math.round(TUITION * SIBLING * Math.max(0, kids.length - 1)), total: REG_FEE * kids.length + Math.round(t) };
+}
+function renderSteps() {
+  var labels = [['Батьки', 'Parents'], ['Діти', 'Children'], ['Згоди', 'Consents'], ['Оплата', 'Payment']];
+  document.getElementById('steps').innerHTML = labels.map(function (l, i) {
+    var n = i + 1, cls = n === step ? 'active' : (n < step ? 'done' : '');
+    return '<li><button type="button" class="' + cls + '" data-go="' + n + '"><span class="n">' + (n < step ? '✓' : n) + '</span>' + L(l[0], l[1]) + '</button></li>';
+  }).join('');
+  document.querySelectorAll('[data-step]').forEach(function (el) { el.style.display = +el.getAttribute('data-step') === step ? 'flex' : 'none'; });
+  document.getElementById('navbtns').style.display = step === 5 ? 'none' : 'flex';
+  document.getElementById('back').style.visibility = step === 1 ? 'hidden' : 'visible';
+  var nx = document.getElementById('next');
+  nx.innerHTML = step === 4 ? L('Сплатити та завершити', 'Pay and finish') + ' · ' + App.money(plan === 'two' ? Math.ceil(totals().total / 2) : plan === 'monthly' ? Math.ceil(totals().total / 10) : plan === 'cash' ? 0 : totals().total) : L('Далі →', 'Next →');
+  nx.className = step === 4 ? 'btn gold' : 'btn';
+}
+function renderKids() {
+  document.getElementById('kids').innerHTML = kids.map(function (k, i) {
+    var grades = ''; for (var g = 1; g <= 11; g++) grades += '<option value="' + g + '"' + (g === k.grade ? ' selected' : '') + '>' + g + '</option>';
+    return '<div class="card" style="padding:18px; display:flex; flex-direction:column; gap:12px; background:#FBFAF6">' +
+      '<div class="row"><b>' + L('Дитина ' + (i + 1), 'Child ' + (i + 1)) + '</b>' + (k.ret ? ' <span class="pill paid">' + L('Учень минулого року', 'Returning student') + '</span>' : ' <span class="pill partial">' + L('Новий учень', 'New student') + '</span>') + '<span class="spacer"></span>' + (kids.length > 1 ? '<button class="btn plain sm" type="button" data-rm="' + i + '">' + L('Прибрати', 'Remove') + '</button>' : '') + '</div>' +
+      '<div class="grid g3"><label class="f">' + L('Ім’я та прізвище', 'Full name') + '<input data-kid="' + i + '" value="' + k.name + '"></label>' +
+      '<label class="f">' + L('Клас у 2027–2028', 'Grade in 2027–2028') + '<select data-kgrade="' + i + '">' + grades + '</select></label>' +
+      '<label class="f">' + L('Алергії / примітки', 'Allergies / notes') + '<input placeholder="—"></label></div></div>';
+  }).join('');
+}
+function renderPlans() {
+  var t = totals().total;
+  var opts = [
+    ['full', L('Повна оплата за рік', 'Pay in full'), App.money(t)],
+    ['two', L('Два внески (вересень і січень)', 'Two installments (Sep & Jan)'), '2 × ' + App.money(Math.ceil(t / 2))],
+    ['monthly', L('Щомісяця, автоплатіж (10 міс.)', 'Monthly autopay (10 months)'), App.money(Math.ceil(t / 10)) + L(' / міс', ' / mo')],
+    ['cash', L('Готівка або чек у школі', 'Cash or check at school'), L('позначить скарбник', 'recorded by the treasurer')]
+  ];
+  document.getElementById('plans').innerHTML = opts.map(function (o) {
+    return '<label class="plan' + (o[0] === plan ? ' sel' : '') + '"><input type="radio" name="plan" value="' + o[0] + '"' + (o[0] === plan ? ' checked' : '') + '><span style="flex:1">' + o[1] + '</span><span>' + o[2] + '</span></label>';
+  }).join('');
+}
+function renderSummary() {
+  var t = totals();
+  document.getElementById('summary').innerHTML = '<h3>' + L('Підсумок', 'Summary') + '</h3>' +
+    row(L('Навчальний рік', 'School year'), '2027–2028') + row(L('Дітей', 'Children'), kids.length) +
+    row(L('Реєстраційний внесок', 'Registration fee'), App.money(t.reg)) + row(L('Навчання', 'Tuition'), App.money(t.tuition)) +
+    row(L('Знижка для 2+ дітей', 'Sibling discount'), t.disc ? '−' + App.money(t.disc) : '—') +
+    '<div class="row" style="border-top:1px solid var(--line2); padding-top:10px; font-weight:700; font-size:17px"><span>' + L('Разом', 'Total') + '</span><span class="spacer"></span><span>' + App.money(t.total) + '</span></div>' +
+    '<p class="small muted">' + L('Демо-ціни. Справжні ціни встановлює адміністрація в налаштуваннях року.', 'Demo prices. Real prices are set by the school in the year settings.') + '</p>';
+  function row(a, b) { return '<div class="row small"><span>' + a + '</span><span class="spacer"></span><b>' + b + '</b></div>'; }
+}
+function renderAll() { renderSteps(); renderKids(); renderPlans(); renderSummary(); }
+document.addEventListener('click', function (e) {
+  var go = e.target.closest('[data-go]'); if (go && step < 5) { step = +go.getAttribute('data-go'); renderSteps(); }
+  var rm = e.target.closest('[data-rm]'); if (rm) { kids.splice(+rm.getAttribute('data-rm'), 1); renderAll(); }
+});
+document.addEventListener('input', function (e) {
+  if (e.target.hasAttribute('data-kid')) kids[+e.target.getAttribute('data-kid')].name = e.target.value;
+});
+document.addEventListener('change', function (e) {
+  if (e.target.hasAttribute('data-kgrade')) kids[+e.target.getAttribute('data-kgrade')].grade = +e.target.value;
+  if (e.target.name === 'plan') { plan = e.target.value; renderPlans(); renderSteps(); }
+});
+document.getElementById('addKid').addEventListener('click', function () { kids.push({ name: '', grade: 1, ret: false }); renderAll(); });
+document.getElementById('back').addEventListener('click', function () { step = Math.max(1, step - 1); renderSteps(); });
+document.getElementById('next').addEventListener('click', function () {
+  if (step === 3) {
+    var ok = Array.prototype.every.call(document.querySelectorAll('.req'), function (c) { return c.checked; });
+    if (!ok) { App.toast({ uk: 'Позначте обов’язкові згоди', en: 'Please check the required consents' }); return; }
+  }
+  if (step === 4) { App.toast({ uk: 'Оплату прийнято (демо, без справжніх грошей)', en: 'Payment accepted (demo, no real money)' }); }
+  step = Math.min(5, step + 1); renderSteps(); window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+App.onLang(renderAll); renderAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="uk" data-lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Адмінка — Оплати (demo)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="payments" data-root="../">
+<div class="admin">
+<nav class="side" id="admin-side" aria-label="Admin"></nav>
+<main class="main">
+<div class="row">
+<div style="flex:1 1 300px"><h1 style="font-size:28px"><span data-l="uk">Оплати</span><span data-l="en">Payments</span></h1><p class="muted small"><span data-l="uk">Хто сплатив за навчальний рік · демо-дані</span><span data-l="en">Who has paid for the school year · demo data</span></p></div>
+<label class="f" style="flex-direction:row; align-items:center"><span data-l="uk">Рік</span><span data-l="en">Year</span><select style="width:auto"><option>2026–2027</option><option>2027–2028</option></select></label>
+<span class="tag" style="background:var(--blue-soft); color:var(--blue)"><span data-l="uk">Ви увійшли як скарбник</span><span data-l="en">Signed in as Treasurer</span></span>
+<button class="btn ghost sm" type="button" data-toast-uk="CSV завантажено (демо)" data-toast-en="CSV downloaded (demo)"><span data-l="uk">Експорт CSV</span><span data-l="en">Export CSV</span></button>
+</div>
+<div class="grid g4" id="kpis"></div>
+<div class="card" style="display:flex; flex-direction:column; gap:8px"><div class="row small" style="font-weight:600"><span data-l="uk">Зібрано від очікуваного</span><span data-l="en">Collected vs expected</span><span class="spacer"></span><span id="pct"></span></div><div class="bar" style="height:14px"><i id="pctbar"></i></div></div>
+<div class="card" style="padding:0">
+<div class="row" style="padding:14px; border-bottom:1px solid var(--line)" id="filters"></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr>
+<th><span data-l="uk">Родина</span><span data-l="en">Family</span></th><th><span data-l="uk">Діти (клас)</span><span data-l="en">Children (grade)</span></th><th><span data-l="uk">План</span><span data-l="en">Plan</span></th><th><span data-l="uk">Сума</span><span data-l="en">Total</span></th><th><span data-l="uk">Сплачено</span><span data-l="en">Paid</span></th><th><span data-l="uk">Залишок</span><span data-l="en">Balance</span></th><th><span data-l="uk">Статус</span><span data-l="en">Status</span></th><th><span data-l="uk">Останній платіж</span><span data-l="en">Last payment</span></th><th></th>
+</tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<p class="small muted"><span data-l="uk">Оплати карткою та ACH надходять зі Stripe автоматично. Готівку й чеки позначає скарбник — це видно в журналі змін.</span><span data-l="en">Card and ACH payments sync from Stripe automatically. Cash and checks are recorded by the treasurer and show in the audit log.</span></p>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+<script src="../assets/data.js"></script>
+<script>
+var L = App.L, filter = 'all', q = '';
+function render() {
+  var all = FAMILIES.map(function (f) { return Object.assign({}, f, { st: familyStatus(f) }); });
+  var exp = all.reduce(function (s, f) { return s + f.total; }, 0), col = all.reduce(function (s, f) { return s + f.paid; }, 0);
+  var full = all.filter(function (f) { return f.st === 'paid'; }).length, od = all.filter(function (f) { return f.st === 'overdue'; }).length;
+  document.getElementById('kpis').innerHTML = [
+    [L('Очікувано', 'Expected'), App.money(exp), all.length + L(' родин', ' families')],
+    [L('Зібрано', 'Collected'), App.money(col), 'Stripe + ' + L('готівка/чеки', 'cash/checks')],
+    [L('Залишок', 'Outstanding'), App.money(exp - col), od + L(' прострочено', ' overdue')],
+    [L('Сплатили повністю', 'Paid in full'), full + ' / ' + all.length, L('родин', 'families')]
+  ].map(function (k) { return '<div class="card kpi"><div class="l">' + k[0] + '</div><div class="v">' + k[1] + '</div><div class="small muted">' + k[2] + '</div></div>'; }).join('');
+  var pct = Math.round(col / exp * 100) + '%';
+  document.getElementById('pct').textContent = pct; document.getElementById('pctbar').style.width = pct;
+  var names = ['all', 'paid', 'partial', 'unpaid', 'overdue'];
+  document.getElementById('filters').innerHTML = names.map(function (n) {
+    var c = n === 'all' ? all.length : all.filter(function (f) { return f.st === n; }).length;
+    var on = n === filter;
+    return '<button type="button" class="btn sm ' + (on ? '' : 'plain') + '" data-f="' + n + '">' + (n === 'all' ? L('Усі', 'All') : App.t(STATUS[n])) + ' · ' + c + '</button>';
+  }).join('') + '<span class="spacer"></span><input id="q" style="max-width:240px; min-height:38px" data-ph-uk="Пошук родини" data-ph-en="Search family" placeholder="' + App.t({ uk: 'Пошук родини', en: 'Search family' }) + '" value="' + q + '">';
+  var rows = all.filter(function (f) { return (filter === 'all' || f.st === filter) && (!q || (f.family.uk + f.family.en + f.email).toLowerCase().indexOf(q.toLowerCase()) >= 0); });
+  document.getElementById('rows').innerHTML = rows.map(function (f) {
+    var action = f.st === 'paid' ? [L('Квитанція', 'Receipt'), 'Квитанцію надіслано (демо)', 'Receipt sent (demo)']
+      : f.plan === 'cash' ? [L('Позначити оплату', 'Record payment'), 'Відкриється форма для готівки чи чека (демо)', 'Cash/check form opens (demo)']
+      : [L('Нагадати', 'Send reminder'), 'Нагадування надіслано родині (демо)', 'Reminder sent to the family (demo)'];
+    return '<tr><td><b>' + App.t(f.family) + '</b><div class="small muted">' + f.email + '</div></td><td>' + App.t(f.kids) + '</td><td>' + App.t(PLANS[f.plan]) + '</td><td>' + App.money(f.total) + '</td><td>' + App.money(f.paid) + '</td><td><b>' + App.money(f.total - f.paid) + '</b></td><td><span class="pill ' + f.st + '">' + App.t(STATUS[f.st]) + '</span></td><td class="muted">' + App.t(f.last) + '</td><td><button class="btn plain sm" type="button" data-toast-uk="' + action[1] + '" data-toast-en="' + action[2] + '">' + action[0] + '</button></td></tr>';
+  }).join('') || '<tr><td colspan="9" class="muted">' + L('Нічого не знайдено', 'Nothing found') + '</td></tr>';
+}
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) { filter = b.getAttribute('data-f'); render(); } });
+document.addEventListener('input', function (e) { if (e.target.id === 'q') { q = e.target.value; render(); var i = document.getElementById('q'); i.focus(); i.setSelectionRange(q.length, q.length); } });
+App.onLang(render); render();
+</script>
+</body>
+</html>

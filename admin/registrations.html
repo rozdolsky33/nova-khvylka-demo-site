@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="uk" data-lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Адмінка — Реєстрації (demo)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="registrations" data-root="../">
+<div class="admin">
+<nav class="side" id="admin-side" aria-label="Admin"></nav>
+<main class="main">
+<div class="row">
+<div style="flex:1 1 300px"><h1 style="font-size:28px"><span data-l="uk">Реєстрації 2027–2028</span><span data-l="en">Registrations 2027–2028</span></h1><p class="muted small"><span data-l="uk">Замість Google-форм: усі анкети в одному списку · демо-дані</span><span data-l="en">Instead of Google Forms: every form in one list · demo data</span></p></div>
+<span class="tag" style="background:var(--blue-soft); color:var(--blue)"><span data-l="uk">Ви увійшли як реєстратор</span><span data-l="en">Signed in as Registrar</span></span>
+</div>
+<div class="grid g4" id="kpis"></div>
+<div class="card" style="padding:0"><div class="tbl-wrap"><table class="tbl"><thead><tr>
+<th><span data-l="uk">Дитина</span><span data-l="en">Child</span></th><th><span data-l="uk">Родина</span><span data-l="en">Family</span></th><th class="c"><span data-l="uk">Клас</span><span data-l="en">Grade</span></th><th><span data-l="uk">Тип</span><span data-l="en">Type</span></th><th><span data-l="uk">Подано</span><span data-l="en">Submitted</span></th><th><span data-l="uk">Статус</span><span data-l="en">Status</span></th><th></th>
+</tr></thead><tbody id="rows"></tbody></table></div></div>
+<div class="card"><h3><span data-l="uk">Учні за класами (затверджені)</span><span data-l="en">Students by grade (approved)</span></h3><div class="gchart" id="chart" style="margin-top:16px; height:160px"></div></div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+<script src="../assets/data.js"></script>
+<script>
+var L = App.L;
+var ST = { new: [{ uk: 'Нова', en: 'New' }, 'partial'], approved: [{ uk: 'Затверджено', en: 'Approved' }, 'paid'], waitlist: [{ uk: 'Лист очікування', en: 'Waitlist' }, 'unpaid'] };
+var byGrade = [40, 38, 35, 33, 32, 30, 28, 27, 24, 22, 20]; // demo counts
+function render() {
+  var n = REGISTRATIONS.length, ap = REGISTRATIONS.filter(function (r) { return r.state === 'approved'; }).length;
+  var ret = REGISTRATIONS.filter(function (r) { return r.returning; }).length;
+  document.getElementById('kpis').innerHTML = [
+    [L('Анкет', 'Forms'), n], [L('Нових до перегляду', 'New to review'), REGISTRATIONS.filter(function (r) { return r.state === 'new'; }).length],
+    [L('Затверджено', 'Approved'), ap], [L('Повернулися', 'Returning'), Math.round(ret / n * 100) + '%']
+  ].map(function (k) { return '<div class="card kpi"><div class="l">' + k[0] + '</div><div class="v">' + k[1] + '</div></div>'; }).join('');
+  document.getElementById('rows').innerHTML = REGISTRATIONS.map(function (r, i) {
+    var s = ST[r.state];
+    return '<tr><td><b>' + App.t(r.child) + '</b></td><td>' + App.t(r.family) + '</td><td class="c">' + r.grade + '</td><td>' + (r.returning ? L('Повертається', 'Returning') : L('Новий', 'New')) + '</td><td class="muted">' + r.submitted + '</td><td><span class="pill ' + s[1] + '">' + App.t(s[0]) + '</span></td><td>' +
+      (r.state !== 'approved' ? '<button class="btn sm" type="button" data-ok="' + i + '">' + L('Затвердити', 'Approve') + '</button>' : '<button class="btn plain sm" type="button" data-toast-uk="Відкриється анкета родини (демо)" data-toast-en="The family form opens (demo)">' + L('Переглянути', 'View') + '</button>') + '</td></tr>';
+  }).join('');
+  var max = Math.max.apply(null, byGrade);
+  document.getElementById('chart').innerHTML = byGrade.map(function (v, i) { return '<div class="col"><b>' + v + '</b><i style="height:' + Math.round(v / max * 110) + 'px"></i><span class="muted">' + (i + 1) + '</span></div>'; }).join('');
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-ok]');
+  if (b) { REGISTRATIONS[+b.getAttribute('data-ok')].state = 'approved'; render(); App.toast({ uk: 'Учня затверджено, родина отримає лист (демо)', en: 'Student approved; the family gets an email (demo)' }); }
+});
+App.onLang(render); render();
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="uk" data-lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шкільна Рада — панель мережі (demo)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="rada" data-root="" style="background:#F4F2EC">
+<header style="background:var(--ink); color:#fff"><div class="wrap row" style="padding:18px 20px">
+<svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#F2C230"/><path d="M8 26c4-6 8-6 12 0s8 6 12 0" stroke="#14213D" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M8 18c4-6 8-6 12 0s8 6 12 0" stroke="#1E3A8A" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+<div style="flex:1 1 260px"><div class="display" style="font-weight:700; font-size:18px">Шкільна Рада</div><div class="small" style="color:#C9D3EA"><span data-l="uk">Огляд мережі · усі школи-члени</span><span data-l="en">Network overview · all member schools</span></div></div>
+<label class="f" style="flex-direction:row; align-items:center; color:#fff"><span data-l="uk">Регіон</span><span data-l="en">Region</span><select id="region" style="width:auto"></select></label>
+<button class="btn sm" type="button" style="background:transparent; border-color:var(--gold); color:var(--gold)" data-toast-uk="Звіт PDF сформовано (демо)" data-toast-en="PDF report generated (demo)"><span data-l="uk">Звіт</span><span data-l="en">Report</span></button>
+</div></header>
+<main class="wrap" style="padding-top:24px; padding-bottom:48px; display:flex; flex-direction:column; gap:20px">
+<div class="notice">🔒 <span data-l="uk">Лише загальні цифри. Рада ніколи не бачить імен учнів чи родин. Демо-дані.</span><span data-l="en">Totals only. The council never sees student or family names. Demo data.</span></div>
+<div class="grid g4" id="kpis"></div>
+<div class="row" style="align-items:stretch; gap:20px">
+<section class="card" style="flex:3 1 520px; min-width:0"><h3><span data-l="uk">Учні за класами, уся мережа</span><span data-l="en">Students by grade, whole network</span></h3><div class="gchart" id="chart" style="margin-top:16px"></div><p class="small muted" style="margin-top:8px"><span data-l="uk">1 клас — найбільший: добрий знак на наступні 10 років.</span><span data-l="en">Grade 1 is the largest class: a good sign for the next 10 years.</span></p></section>
+<section class="card" style="flex:2 1 300px; display:flex; flex-direction:column; gap:14px" id="season"></section>
+</div>
+<section class="card" style="padding:0">
+<div class="row" style="padding:14px 18px; border-bottom:1px solid var(--line)"><h3><span data-l="uk">Школи-члени</span><span data-l="en">Member schools</span></h3><span class="spacer"></span><span class="small muted"><span data-l="uk">28 з 38 шкіл на платформі (показано приклад)</span><span data-l="en">28 of 38 schools on the platform (sample shown)</span></span></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th><span data-l="uk">Школа</span><span data-l="en">School</span></th><th><span data-l="uk">Місто</span><span data-l="en">City</span></th><th class="c"><span data-l="uk">Учнів</span><span data-l="en">Students</span></th><th class="c"><span data-l="uk">До минулого року</span><span data-l="en">vs last year</span></th><th><span data-l="uk">Перереєстрація</span><span data-l="en">Re-registered</span></th><th><span data-l="uk">План</span><span data-l="en">Plan</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</main>
+<script src="assets/app.js"></script>
+<script src="assets/data.js"></script>
+<script>
+var L = App.L, region = '';
+var GRADES = [520, 470, 440, 410, 395, 380, 350, 330, 300, 270, 245];
+function nm(s) { return typeof s.name === 'string' ? s.name : App.t(s.name); }
+function render() {
+  document.getElementById('region').innerHTML = [['', { uk: 'Усі', en: 'All' }], ['ne', { uk: 'Північний Схід', en: 'Northeast' }], ['mw', { uk: 'Середній Захід', en: 'Midwest' }]].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === region ? ' selected' : '') + '>' + App.t(o[1]) + '</option>'; }).join('');
+  var total = GRADES.reduce(function (a, b) { return a + b; }, 0);
+  document.getElementById('kpis').innerHTML = [
+    [L('Шкіл на платформі', 'Schools on the platform'), '28 / 38', L('+13 цього року', '+13 this year')],
+    [L('Учнів', 'Students'), total.toLocaleString(App.lang() === 'uk' ? 'uk-UA' : 'en-US'), L('у 28 школах', 'across 28 schools')],
+    [L('Повернулися', 'Returning'), '81%', L('з минулого року', 'from last year')],
+    [L('Випускників', 'Graduates'), '245', L('11 клас', 'grade 11')]
+  ].map(function (k) { return '<div class="card kpi"><div class="l">' + k[0] + '</div><div class="v">' + k[1] + '</div><div class="small muted">' + k[2] + '</div></div>'; }).join('');
+  var max = Math.max.apply(null, GRADES);
+  document.getElementById('chart').innerHTML = GRADES.map(function (v, i) { return '<div class="col"><b>' + v + '</b><i style="height:' + Math.round(v / max * 150) + 'px"></i><span class="muted">' + (i + 1) + '</span></div>'; }).join('');
+  document.getElementById('season').innerHTML = '<h3>' + L('Сезон реєстрації', 'Registration season') + '</h3>' + [
+    [L('Шкіл із відкритою реєстрацією', 'Schools with registration open'), '24 / 28', 86],
+    [L('Родин перереєструвалися', 'Families re-registered'), '62%', 62],
+    [L('Оплат онлайн', 'Tuition paid online'), '68%', 68],
+    [L('Шкіл на платному плані', 'Schools on a paid plan'), '11 / 28', 39]
+  ].map(function (s) { return '<div><div class="row small"><span>' + s[0] + '</span><span class="spacer"></span><b>' + s[1] + '</b></div><div class="bar" style="margin-top:6px"><i style="width:' + s[2] + '%"></i></div></div>'; }).join('');
+  document.getElementById('rows').innerHTML = SCHOOLS.filter(function (s) { return !region || s.region === region; }).map(function (s) {
+    var c = s.trend > 0 ? 'var(--green)' : s.trend < 0 ? 'var(--red)' : 'var(--muted)';
+    return '<tr><td><b>' + nm(s) + '</b></td><td>' + s.city + '</td><td class="c">' + s.students + '</td><td class="c" style="color:' + c + '; font-weight:600">' + (s.trend > 0 ? '+' : '') + s.trend + '%</td><td><div class="row" style="gap:8px; flex-wrap:nowrap"><div class="bar" style="width:90px"><i style="width:' + s.reg + '%"></i></div>' + s.reg + '%</div></td><td><span class="pill unpaid">' + s.plan + '</span></td></tr>';
+  }).join('');
+}
+document.getElementById('region').addEventListener('change', function (e) { region = e.target.value; render(); });
+App.onLang(render); render();
+</script>
+</body>
+</html>
